@@ -45,3 +45,11 @@ checkpoint-*/
 # Temporary files
 *.tmp
 *.temp
+
+# llama.cpp compiled binaries
+llama.cpp/*.dll
+llama.cpp/*.exe
+llama.cpp/*.lib
+llama.cpp/*.pdb
+llama.cpp/*.obj
+llama.cpp/*.dll.*
