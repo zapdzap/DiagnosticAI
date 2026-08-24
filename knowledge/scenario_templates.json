@@ -1,0 +1,174 @@
+{
+    "scenarios": [
+
+        {
+            "id": "no_display_dram",
+
+            "domain": "hardware_firmware",
+
+            "primary_symptoms": [
+                "PC powers on",
+                "no display",
+                "DRAM debug LED"
+            ],
+
+            "key_evidence": [
+                "DRAM debug LED remains illuminated"
+            ],
+
+            "likely_areas": [
+                "memory initialization",
+                "memory configuration",
+                "memory training",
+                "BIOS configuration",
+                "DIMM seating",
+                "memory module"
+            ],
+
+            "first_information_to_collect": [
+                "motherboard model",
+                "CPU",
+                "RAM configuration",
+                "BIOS version",
+                "whether the system previously worked",
+                "recent hardware or firmware changes"
+            ],
+
+            "preferred_tests": [
+                "clear CMOS",
+                "single DIMM test",
+                "test each DIMM individually",
+                "verify recommended DIMM slots",
+                "verify BIOS compatibility"
+            ]
+        },
+
+
+        {
+            "id": "no_display_vga",
+
+            "domain": "hardware",
+
+            "primary_symptoms": [
+                "PC powers on",
+                "no display",
+                "VGA debug LED"
+            ],
+
+            "key_evidence": [
+                "VGA debug LED remains illuminated"
+            ],
+
+            "likely_areas": [
+                "GPU initialization",
+                "GPU power",
+                "GPU seating",
+                "PCIe connection",
+                "display output"
+            ],
+
+            "first_information_to_collect": [
+                "GPU model",
+                "motherboard model",
+                "GPU power connection",
+                "display cable",
+                "display output being used",
+                "whether the system previously worked"
+            ],
+
+            "preferred_tests": [
+                "verify GPU power",
+                "verify display connection",
+                "reseat GPU",
+                "try another display output",
+                "test known-good display hardware when available"
+            ]
+        },
+
+
+        {
+            "id": "bios_update_no_post",
+
+            "domain": "firmware",
+
+            "primary_symptoms": [
+                "PC powers on",
+                "no display",
+                "no POST",
+                "problem began after BIOS update"
+            ],
+
+            "key_evidence": [
+                "system worked before firmware update",
+                "failure began immediately after firmware change"
+            ],
+
+            "likely_areas": [
+                "BIOS configuration",
+                "memory training",
+                "firmware compatibility",
+                "BIOS update completion",
+                "hardware initialization"
+            ],
+
+            "first_information_to_collect": [
+                "motherboard model",
+                "previous BIOS version",
+                "new BIOS version",
+                "CPU",
+                "RAM",
+                "motherboard debug LED",
+                "whether the BIOS update completed normally"
+            ],
+
+            "preferred_tests": [
+                "observe debug LEDs",
+                "allow memory training",
+                "clear CMOS",
+                "verify BIOS version",
+                "use supported firmware recovery procedure if necessary"
+            ]
+        },
+
+
+        {
+            "id": "cpu_debug_led",
+
+            "domain": "hardware_firmware",
+
+            "primary_symptoms": [
+                "PC powers on",
+                "no POST",
+                "CPU debug LED"
+            ],
+
+            "key_evidence": [
+                "CPU debug LED remains illuminated"
+            ],
+
+            "likely_areas": [
+                "CPU power",
+                "CPU seating",
+                "CPU compatibility",
+                "motherboard",
+                "BIOS compatibility"
+            ],
+
+            "first_information_to_collect": [
+                "CPU model",
+                "motherboard model",
+                "BIOS version",
+                "CPU power connection",
+                "recent hardware changes"
+            ],
+
+            "preferred_tests": [
+                "verify CPU EPS power",
+                "check for recent changes",
+                "clear CMOS",
+                "verify BIOS compatibility",
+                "inspect CPU installation when appropriate"
+            ]
+        }
+    ]
+}

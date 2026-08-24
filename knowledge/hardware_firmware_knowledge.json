@@ -1,0 +1,135 @@
+{
+    "version": "0.1",
+    "domain": "computer_hardware_and_firmware_diagnostics",
+
+    "principles": [
+        {
+            "id": "principle_001",
+            "rule": "A symptom should not automatically be treated as proof that a component has failed."
+        },
+        {
+            "id": "principle_002",
+            "rule": "Diagnostics should begin with observable evidence and progress from low-risk tests to more invasive tests."
+        },
+        {
+            "id": "principle_003",
+            "rule": "Motherboard POST indicators should be interpreted in the context of the motherboard model and firmware documentation."
+        },
+        {
+            "id": "principle_004",
+            "rule": "Recent hardware or firmware changes should be considered important diagnostic evidence."
+        },
+        {
+            "id": "principle_005",
+            "rule": "A diagnostic assistant should distinguish between a likely cause, a possible cause, and a confirmed failure."
+        }
+    ],
+
+    "diagnostic_categories": [
+        "power",
+        "POST",
+        "CPU",
+        "memory",
+        "GPU",
+        "display",
+        "storage",
+        "cooling",
+        "motherboard",
+        "BIOS",
+        "firmware_update",
+        "CMOS",
+        "physical_connection"
+    ],
+
+    "general_rules": [
+        {
+            "id": "rule_001",
+            "category": "POST",
+            "symptom": "System powers on but does not reach POST",
+            "investigation": [
+                "Check motherboard POST/debug indicators.",
+                "Determine whether the failure began after a hardware or firmware change.",
+                "Collect CPU, motherboard, RAM, GPU, and power supply information.",
+                "Use the motherboard documentation to interpret diagnostic indicators."
+            ]
+        },
+
+        {
+            "id": "rule_002",
+            "category": "memory",
+            "symptom": "DRAM debug indicator remains active",
+            "investigation": [
+                "Determine the motherboard model.",
+                "Determine the CPU model.",
+                "Determine the RAM configuration.",
+                "Determine whether the system previously worked.",
+                "Determine whether BIOS settings or firmware were recently changed.",
+                "Verify DIMM installation and recommended slots.",
+                "Test memory modules individually when appropriate.",
+                "Consider memory training and firmware configuration."
+            ],
+            "warning": "A DRAM indicator does not by itself prove that the RAM module is defective."
+        },
+
+        {
+            "id": "rule_003",
+            "category": "GPU",
+            "symptom": "VGA debug indicator remains active",
+            "investigation": [
+                "Determine the GPU model.",
+                "Verify GPU power connections.",
+                "Verify the GPU is properly seated.",
+                "Verify the display cable and selected display output.",
+                "Determine whether the problem began after a hardware or firmware change.",
+                "Use motherboard documentation to interpret the VGA indicator."
+            ],
+            "warning": "A VGA indicator does not by itself prove that the GPU has failed."
+        },
+
+        {
+            "id": "rule_004",
+            "category": "CPU",
+            "symptom": "CPU debug indicator remains active",
+            "investigation": [
+                "Verify CPU power connections.",
+                "Determine CPU and motherboard models.",
+                "Verify firmware compatibility.",
+                "Determine whether the CPU was recently installed or removed.",
+                "Consider CPU seating and motherboard socket condition."
+            ],
+            "warning": "A CPU debug indicator does not by itself prove that the CPU is defective."
+        },
+
+        {
+            "id": "rule_005",
+            "category": "display",
+            "symptom": "System powers on but display remains blank",
+            "investigation": [
+                "Determine whether the system reaches POST.",
+                "Check motherboard diagnostic indicators.",
+                "Verify the monitor input.",
+                "Verify the display cable.",
+                "Determine whether the cable is connected to the intended graphics output.",
+                "Determine whether the GPU is installed and powered.",
+                "Determine whether the issue began after a hardware or firmware change."
+            ]
+        },
+
+        {
+            "id": "rule_006",
+            "category": "firmware_update",
+            "symptom": "System develops a startup problem immediately after a BIOS update",
+            "investigation": [
+                "Record the motherboard model.",
+                "Record the previous BIOS version if known.",
+                "Record the new BIOS version.",
+                "Determine whether the update completed successfully.",
+                "Observe motherboard POST/debug indicators.",
+                "Allow appropriate time for memory training when applicable.",
+                "Consider clearing CMOS when appropriate.",
+                "Use the motherboard manufacturer's documented recovery procedure if necessary."
+            ],
+            "warning": "The timing of the failure is important evidence, but it does not automatically prove that the BIOS update permanently damaged hardware."
+        }
+    ]
+}

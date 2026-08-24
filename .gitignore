@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+training_env/
+env/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Large model files
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Local model directories
+models/base/
+models/trained/
+
+# Training checkpoints
+checkpoint-*/
+
+# Python cache
+.pytest_cache/
+
+# Temporary files
+*.tmp
+*.temp

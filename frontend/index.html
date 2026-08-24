@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Diagnostic AI</title>
+</head>
+
+<body>
+
+    <h1>Computer Diagnostic AI</h1>
+
+    <p>Describe the problem you're having with your computer.</p>
+
+    <textarea
+        id="message"
+        rows="8"
+        cols="70"
+        placeholder="Example: My PC turns on but I get no display..."
+    ></textarea>
+
+    <br><br>
+
+    <button onclick="diagnose()">Diagnose</button>
+
+    <h2>AI Diagnosis</h2>
+
+    <div id="response">
+        Waiting for a diagnosis...
+    </div>
+
+    <script>
+
+        async function diagnose() {
+
+            const message = document.getElementById("message").value;
+            const responseBox = document.getElementById("response");
+
+            if (!message.trim()) {
+                responseBox.innerText = "Please describe your computer problem.";
+                return;
+            }
+
+            responseBox.innerText = "Analyzing your problem...";
+
+            try {
+
+                const response = await fetch("http://127.0.0.1:8000/chat", {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        message: message
+                    })
+                });
+
+                const data = await response.json();
+
+                responseBox.innerText = data.response;
+
+            } catch (error) {
+
+                responseBox.innerText =
+                    "Could not connect to the diagnostic AI.";
+
+                console.error(error);
+            }
+        }
+
+    </script>
+
+</body>
+</html>

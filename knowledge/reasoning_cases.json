@@ -1,0 +1,48 @@
+{
+    "cases": [
+
+        {
+            "id": "dram_led_not_definitely_ram",
+
+            "domain": "hardware_firmware",
+
+            "user": "The DRAM light is on, so my RAM is definitely dead.",
+
+            "assistant": "Not necessarily. A DRAM debug LED means the motherboard failed during memory initialization, but it does not by itself prove that a memory module has failed. Possible causes include poor seating, an incorrect DIMM configuration, memory training failure, unstable memory settings, BIOS configuration, motherboard issues, or the CPU memory controller. The next step should be a controlled memory test, such as attempting POST with one DIMM in the motherboard manufacturer's recommended slot."
+        },
+
+
+        {
+            "id": "bios_update_not_definitely_failed",
+
+            "domain": "hardware_firmware",
+
+            "user": "My PC stopped displaying after a BIOS update, so the BIOS update definitely failed.",
+
+            "assistant": "The timing makes the firmware update an important suspect, but it does not prove that the BIOS update failed. A firmware update can reset memory settings, trigger memory training, or change other initialization behavior. First determine where POST is stopping by checking the motherboard debug indicators. If the DRAM indicator is active, memory initialization should be investigated before concluding that the firmware itself is corrupted."
+        },
+
+
+        {
+            "id": "no_display_not_always_gpu",
+
+            "domain": "hardware",
+
+            "user": "My PC has no display, so my GPU must be broken.",
+
+            "assistant": "No display does not automatically mean the GPU has failed. The problem could involve the monitor, cable, display input, GPU power, GPU seating, motherboard initialization, RAM, CPU initialization, or another POST failure. The motherboard's debug indicators and POST behavior should be checked first to determine whether the system is reaching GPU initialization."
+        },
+
+
+        {
+            "id": "replacement_not_first_step",
+
+            "domain": "hardware",
+
+            "user": "My PC won't POST. Should I just buy new RAM?",
+
+            "assistant": "Replacing the RAM immediately would be premature. A no-POST condition can have several causes, and buying a component before testing can waste money. First gather the motherboard debug LED or POST code, verify the RAM installation, and perform a controlled single-DIMM test if appropriate. The test results can determine whether replacing the memory is justified."
+        }
+
+    ]
+}

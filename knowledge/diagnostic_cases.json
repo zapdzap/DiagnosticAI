@@ -1,0 +1,251 @@
+{
+    "cases": [
+        {
+            "id": "ram_no_display_dram_led",
+
+            "title": "No display with DRAM debug LED",
+
+            "domain": "hardware_firmware",
+
+            "symptoms": [
+                "PC powers on",
+                "No display",
+                "DRAM debug LED remains illuminated"
+            ],
+
+            "hardware": {
+                "cpu": null,
+                "gpu": null,
+                "motherboard": null,
+                "ram": null,
+                "psu": null
+            },
+
+            "recent_changes": [],
+
+            "evidence": [
+                "System receives power",
+                "Motherboard reaches memory initialization stage",
+                "DRAM debug indicator remains active"
+            ],
+
+            "possible_causes": [
+                {
+                    "cause": "RAM seating or installation problem",
+                    "likelihood": "high"
+                },
+                {
+                    "cause": "Memory training failure",
+                    "likelihood": "high"
+                },
+                {
+                    "cause": "Unsupported or unstable memory configuration",
+                    "likelihood": "medium"
+                },
+                {
+                    "cause": "BIOS configuration problem",
+                    "likelihood": "medium"
+                },
+                {
+                    "cause": "Faulty memory module",
+                    "likelihood": "medium"
+                },
+                {
+                    "cause": "Motherboard memory subsystem problem",
+                    "likelihood": "low"
+                },
+                {
+                    "cause": "CPU memory controller problem",
+                    "likelihood": "low"
+                }
+            ],
+
+            "recommended_tests": [
+                {
+                    "order": 1,
+                    "test": "Power the system down and reseat the memory modules.",
+                    "purpose": "Eliminate poor physical contact as a cause."
+                },
+                {
+                    "order": 2,
+                    "test": "Attempt POST with a single memory module installed in the motherboard manufacturer's recommended slot.",
+                    "purpose": "Determine whether the system can initialize memory with a minimal configuration."
+                },
+                {
+                    "order": 3,
+                    "test": "Test the other memory module individually.",
+                    "purpose": "Determine whether one module is preventing memory initialization."
+                },
+                {
+                    "order": 4,
+                    "test": "Clear CMOS.",
+                    "purpose": "Remove potentially unstable BIOS memory settings."
+                },
+                {
+                    "order": 5,
+                    "test": "Verify the installed BIOS version and supported CPU/memory configuration.",
+                    "purpose": "Determine whether firmware compatibility may be involved."
+                }
+            ]
+        },
+
+
+        {
+            "id": "bios_update_no_post",
+
+            "title": "No POST after BIOS update",
+
+            "domain": "hardware_firmware",
+
+            "symptoms": [
+                "PC powers on",
+                "No display",
+                "System does not complete POST"
+            ],
+
+            "hardware": {
+                "cpu": null,
+                "gpu": null,
+                "motherboard": null,
+                "ram": null,
+                "psu": null
+            },
+
+            "recent_changes": [
+                "BIOS update"
+            ],
+
+            "evidence": [
+                "System worked before firmware update",
+                "Failure began after firmware change"
+            ],
+
+            "possible_causes": [
+                {
+                    "cause": "BIOS update did not complete correctly",
+                    "likelihood": "high"
+                },
+                {
+                    "cause": "BIOS configuration reset or changed",
+                    "likelihood": "medium"
+                },
+                {
+                    "cause": "Memory training failure after firmware update",
+                    "likelihood": "medium"
+                },
+                {
+                    "cause": "Incorrect BIOS version",
+                    "likelihood": "medium"
+                },
+                {
+                    "cause": "Hardware problem coincident with firmware update",
+                    "likelihood": "low"
+                }
+            ],
+
+            "recommended_tests": [
+                {
+                    "order": 1,
+                    "test": "Observe motherboard debug LEDs and POST behavior.",
+                    "purpose": "Identify the hardware initialization stage where POST stops."
+                },
+                {
+                    "order": 2,
+                    "test": "Allow sufficient time for memory training if the motherboard indicates memory initialization.",
+                    "purpose": "Determine whether the system is performing post-update memory training."
+                },
+                {
+                    "order": 3,
+                    "test": "Clear CMOS according to the motherboard manufacturer's procedure.",
+                    "purpose": "Remove incompatible firmware settings."
+                },
+                {
+                    "order": 4,
+                    "test": "Verify the BIOS version against the motherboard and CPU compatibility information.",
+                    "purpose": "Determine whether the installed firmware is appropriate."
+                },
+                {
+                    "order": 5,
+                    "test": "Use the motherboard's supported BIOS recovery or flashback mechanism if necessary.",
+                    "purpose": "Recover firmware when normal POST is unavailable."
+                }
+            ]
+        },
+
+
+        {
+            "id": "gpu_no_display",
+
+            "title": "PC powers on but no display",
+
+            "domain": "hardware",
+
+            "symptoms": [
+                "PC powers on",
+                "Fans spin",
+                "No display"
+            ],
+
+            "hardware": {
+                "cpu": null,
+                "gpu": null,
+                "motherboard": null,
+                "ram": null,
+                "psu": null
+            },
+
+            "recent_changes": [],
+
+            "evidence": [
+                "System receives power",
+                "Display output is unavailable"
+            ],
+
+            "possible_causes": [
+                {
+                    "cause": "Display cable or monitor problem",
+                    "likelihood": "medium"
+                },
+                {
+                    "cause": "GPU not seated correctly",
+                    "likelihood": "medium"
+                },
+                {
+                    "cause": "GPU power connection problem",
+                    "likelihood": "medium"
+                },
+                {
+                    "cause": "System is failing POST before graphics initialization",
+                    "likelihood": "medium"
+                },
+                {
+                    "cause": "GPU hardware failure",
+                    "likelihood": "low"
+                }
+            ],
+
+            "recommended_tests": [
+                {
+                    "order": 1,
+                    "test": "Check motherboard POST/debug indicators.",
+                    "purpose": "Determine whether the system is reaching the graphics initialization stage."
+                },
+                {
+                    "order": 2,
+                    "test": "Verify the monitor input and display cable.",
+                    "purpose": "Eliminate the display chain as a cause."
+                },
+                {
+                    "order": 3,
+                    "test": "Verify GPU power connections.",
+                    "purpose": "Ensure the graphics card receives required power."
+                },
+                {
+                    "order": 4,
+                    "test": "Reseat the GPU with the system powered down.",
+                    "purpose": "Eliminate poor PCIe contact."
+                }
+            ]
+        }
+    ]
+}

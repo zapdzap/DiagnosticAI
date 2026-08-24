@@ -1,0 +1,80 @@
+{
+    "domains": {
+        "hardware": [
+            "cpu",
+            "gpu",
+            "memory",
+            "motherboard",
+            "power_supply",
+            "storage_hardware",
+            "cooling",
+            "display",
+            "physical_connections"
+        ],
+
+        "firmware": [
+            "bios",
+            "bios_update",
+            "bios_recovery",
+            "bios_configuration",
+            "cmos",
+            "memory_training",
+            "post"
+        ]
+    },
+
+    "symptom_categories": {
+        "power": [
+            "no power",
+            "no response",
+            "instant shutdown",
+            "power cycling",
+            "unexpected shutdown"
+        ],
+
+        "post": [
+            "no POST",
+            "POST failure",
+            "debug LED",
+            "POST code",
+            "beep code"
+        ],
+
+        "display": [
+            "no display",
+            "black screen",
+            "no video signal",
+            "display lost during startup"
+        ],
+
+        "memory": [
+            "DRAM LED",
+            "memory training failure",
+            "RAM not detected",
+            "unstable memory",
+            "system fails with multiple DIMMs"
+        ],
+
+        "cpu": [
+            "CPU LED",
+            "CPU not detected",
+            "CPU initialization failure",
+            "CPU overheating"
+        ],
+
+        "graphics": [
+            "VGA LED",
+            "GPU not detected",
+            "GPU initialization failure",
+            "GPU power issue"
+        ],
+
+        "firmware": [
+            "BIOS update failure",
+            "BIOS recovery",
+            "BIOS compatibility",
+            "CMOS configuration",
+            "memory training"
+        ]
+    }
+}

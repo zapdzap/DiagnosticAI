@@ -1,0 +1,121 @@
+{
+    "tests": [
+
+        {
+            "id": "single_dimm_test",
+
+            "test": "Boot with one memory module",
+
+            "domain": "memory",
+
+            "possible_results": [
+
+                {
+                    "result": "POST succeeds",
+
+                    "interpretation": [
+                        "Memory initialization is possible with the tested configuration.",
+                        "The removed module or multi-module configuration should be investigated.",
+                        "The motherboard memory subsystem is less likely to be completely nonfunctional."
+                    ],
+
+                    "next_tests": [
+                        "Test the second memory module individually.",
+                        "Verify recommended DIMM slots.",
+                        "Verify memory speed and firmware configuration."
+                    ]
+                },
+
+                {
+                    "result": "POST still fails",
+
+                    "interpretation": [
+                        "The problem is not necessarily caused by the removed memory module.",
+                        "Continue investigating memory initialization, BIOS configuration, motherboard, and CPU memory controller."
+                    ],
+
+                    "next_tests": [
+                        "Clear CMOS.",
+                        "Verify BIOS version.",
+                        "Test the other DIMM slot if appropriate.",
+                        "Verify CPU and motherboard compatibility."
+                    ]
+                }
+            ]
+        },
+
+
+        {
+            "id": "clear_cmos",
+
+            "test": "Clear CMOS",
+
+            "domain": "firmware",
+
+            "possible_results": [
+
+                {
+                    "result": "System POSTs after CMOS reset",
+
+                    "interpretation": [
+                        "A previous BIOS configuration was likely preventing successful initialization.",
+                        "Memory or firmware settings should be reviewed before restoring performance settings."
+                    ],
+
+                    "next_tests": [
+                        "Confirm stable default configuration.",
+                        "Verify memory settings.",
+                        "Only re-enable EXPO/XMP after baseline stability is confirmed."
+                    ]
+                },
+
+                {
+                    "result": "System still does not POST",
+
+                    "interpretation": [
+                        "The problem is less likely to be caused solely by stored BIOS configuration."
+                    ],
+
+                    "next_tests": [
+                        "Investigate hardware initialization.",
+                        "Check debug LEDs.",
+                        "Verify BIOS compatibility."
+                    ]
+                }
+            ]
+        },
+
+
+        {
+            "id": "bios_version_check",
+
+            "test": "Verify BIOS version",
+
+            "domain": "firmware",
+
+            "possible_results": [
+
+                {
+                    "result": "BIOS version supports installed CPU",
+
+                    "interpretation": [
+                        "Basic CPU firmware compatibility is established.",
+                        "Other causes should remain under investigation."
+                    ]
+                },
+
+                {
+                    "result": "BIOS version does not support installed CPU",
+
+                    "interpretation": [
+                        "Firmware compatibility is a strong candidate for the failure."
+                    ],
+
+                    "next_tests": [
+                        "Use the motherboard manufacturer's supported firmware update or recovery procedure."
+                    ]
+                }
+            ]
+        }
+    ]
+}

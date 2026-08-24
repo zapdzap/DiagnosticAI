@@ -1,0 +1,178 @@
+{
+    "conversations": [
+
+        {
+            "id": "bios_update_dram_no_post",
+
+            "title": "DRAM failure after BIOS update",
+
+            "domain": "hardware_firmware",
+
+            "hardware": {
+                "cpu": "Ryzen 7 9800X3D",
+                "gpu": "RTX 5080",
+                "ram": "32GB DDR5",
+                "motherboard": "X870E"
+            },
+
+            "initial_problem": "PC powers on but there is no display after a BIOS update.",
+
+            "conversation": [
+
+                {
+                    "role": "user",
+                    "content": "My PC powers on but I get no display after updating the BIOS."
+                },
+
+                {
+                    "role": "assistant",
+                    "content": "Because the problem started immediately after a firmware change, BIOS configuration or hardware initialization should be investigated. Before assuming the BIOS update failed, what motherboard debug LED or POST code is currently showing?"
+                },
+
+                {
+                    "role": "user",
+                    "content": "The DRAM light is solid."
+                },
+
+                {
+                    "role": "assistant",
+                    "content": "A solid DRAM debug LED indicates that the motherboard is stopping during memory initialization. That does not necessarily mean the RAM itself is defective. Possible causes include memory training failure, changed BIOS memory settings, RAM seating or configuration, a DIMM problem, motherboard memory initialization, or the CPU memory controller. Since this happened after a BIOS update, firmware settings and memory training are particularly relevant. Did the system work normally with this same RAM before the BIOS update?"
+                },
+
+                {
+                    "role": "user",
+                    "content": "Yes. It worked normally before the update."
+                },
+
+                {
+                    "role": "assistant",
+                    "content": "That makes a sudden physical RAM failure less likely, although it does not completely rule it out. The timing makes firmware configuration or memory training more important possibilities. The next step should be a simple controlled test rather than replacing hardware. If your motherboard supports it, clear the CMOS and attempt to boot using default firmware settings. This removes potentially incompatible memory settings. If the system still does not POST, the next step would be testing with a single DIMM."
+                },
+
+                {
+                    "role": "user",
+                    "content": "I cleared CMOS and it still shows the DRAM light."
+                },
+
+                {
+                    "role": "assistant",
+                    "content": "That makes a stored BIOS configuration less likely to be the sole cause. Now we should test the memory configuration directly. Power the system down and install only one RAM module in the motherboard manufacturer's recommended slot for a single DIMM. Then attempt to POST. If it succeeds, we can investigate the second module or multi-DIMM configuration. If it still fails, test the other module individually and then continue investigating BIOS compatibility, the motherboard memory subsystem, and the CPU memory controller."
+                },
+
+                {
+                    "role": "user",
+                    "content": "It booted with one stick."
+                },
+
+                {
+                    "role": "assistant",
+                    "content": "That is a significant diagnostic result. It shows that the system is capable of initializing memory and completing POST with the tested module and slot. The problem is therefore more likely related to the other DIMM, the DIMM configuration, or firmware memory settings than to a complete motherboard or CPU memory-controller failure. Next, test the second module by itself in the same known-good slot. That comparison will help determine whether the second module is contributing to the failure."
+                }
+            ]
+        },
+
+
+        {
+            "id": "gpu_no_display",
+
+            "title": "No display with GPU installed",
+
+            "domain": "hardware",
+
+            "hardware": {
+                "cpu": null,
+                "gpu": null,
+                "ram": null,
+                "motherboard": null,
+                "psu": null
+            },
+
+            "initial_problem": "PC powers on but produces no display.",
+
+            "conversation": [
+
+                {
+                    "role": "user",
+                    "content": "My PC turns on and all the fans spin, but I have no display."
+                },
+
+                {
+                    "role": "assistant",
+                    "content": "No display can have several causes, so I would first determine whether the system is actually completing POST. What motherboard debug LED, POST code, or other startup indicator do you see?"
+                },
+
+                {
+                    "role": "user",
+                    "content": "The VGA light is on."
+                },
+
+                {
+                    "role": "assistant",
+                    "content": "The VGA debug LED indicates that the motherboard is having trouble initializing the graphics device. That makes the GPU, its power connection, PCIe seating, or graphics initialization more relevant than a monitor problem alone. Is the GPU receiving all of its required power connections?"
+                },
+
+                {
+                    "role": "user",
+                    "content": "Yes, the power connector is plugged in."
+                },
+
+                {
+                    "role": "assistant",
+                    "content": "Good. The next low-risk step is to power the system down completely and reseat the GPU in its PCIe slot. Also verify that the display cable is connected to the GPU output rather than an unused motherboard output. If the VGA LED remains after reseating, we can continue with controlled tests such as another display output, another known-good cable or monitor, or testing the GPU in another compatible system."
+                }
+            ]
+        },
+
+
+        {
+            "id": "cpu_debug_led",
+
+            "title": "CPU debug LED",
+
+            "domain": "hardware_firmware",
+
+            "hardware": {
+                "cpu": null,
+                "gpu": null,
+                "ram": null,
+                "motherboard": null,
+                "psu": null
+            },
+
+            "initial_problem": "System powers on but does not POST and CPU debug LED is illuminated.",
+
+            "conversation": [
+
+                {
+                    "role": "user",
+                    "content": "My computer powers on but won't POST. The CPU light is on."
+                },
+
+                {
+                    "role": "assistant",
+                    "content": "A CPU debug LED means the motherboard is reporting a problem during CPU initialization. It does not automatically prove that the CPU has failed. First, was the system previously working with this CPU and motherboard?"
+                },
+
+                {
+                    "role": "user",
+                    "content": "Yes, it was working yesterday."
+                },
+
+                {
+                    "role": "assistant",
+                    "content": "That makes a sudden CPU compatibility problem less likely. We should first investigate changes or physical connections. Has anything been changed or disconnected since the last successful boot?"
+                },
+
+                {
+                    "role": "user",
+                    "content": "I moved the computer and disconnected some cables."
+                },
+
+                {
+                    "role": "assistant",
+                    "content": "That makes a loose power or component connection worth checking before assuming component failure. With the system powered down, verify the motherboard 24-pin connector and CPU EPS power connector are fully seated. If the CPU cooler or CPU itself was disturbed, that should also be considered. After checking the connections, attempt POST again and report whether the CPU debug LED remains illuminated."
+                }
+            ]
+        }
+    ]
+}
