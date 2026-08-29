@@ -11,30 +11,22 @@ from transformers import (
 
 from peft import (
     LoraConfig,
-    PeftModel,
     prepare_model_for_kbit_training,
 )
 
-from trl import (
-    SFTTrainer,
-    SFTConfig,
-)
+from trl import SFTTrainer, SFTConfig
 
 
 # =========================================================
-# CONFIGURATION
+# PATHS
 # =========================================================
 
 BASE_MODEL = "models/base/Qwen3-14B"
 
-TRAIN_DATA = (
-    "training_data/processed/train_fast.jsonl"
-)
+# FULL 10,000 EXAMPLE DATASET
+TRAIN_DATA = "training_data/processed/train.jsonl"
 
-CHECKPOINT = (
-    "models/trained/computer-diagnostic-qwen3/checkpoint-500"
-)
-
+# NEW OUTPUT DIRECTORY
 OUTPUT_DIR = (
     "models/trained/computer-diagnostic-qwen3-full"
 )
@@ -51,10 +43,7 @@ print("=" * 60)
 print("GPU INFORMATION")
 print("=" * 60)
 
-print(
-    "CUDA available:",
-    torch.cuda.is_available()
-)
+print("CUDA available:", torch.cuda.is_available())
 
 if torch.cuda.is_available():
 
@@ -63,13 +52,14 @@ if torch.cuda.is_available():
         torch.cuda.get_device_name(0)
     )
 
+    vram = (
+        torch.cuda.get_device_properties(0).total_memory
+        / 1024**3
+    )
+
     print(
         "VRAM:",
-        round(
-            torch.cuda.get_device_properties(0).total_memory
-            / 1024**3,
-            2
-        ),
+        round(vram, 2),
         "GB"
     )
 
@@ -80,7 +70,7 @@ if torch.cuda.is_available():
 
 print()
 print("=" * 60)
-print("LOADING DATASET")
+print("LOADING FULL DATASET")
 print("=" * 60)
 
 dataset = load_dataset(
@@ -93,6 +83,18 @@ print(
     "Training examples:",
     len(dataset)
 )
+
+if len(dataset) != 10000:
+
+    print()
+    print(
+        "WARNING: Expected 10,000 examples."
+    )
+
+    print(
+        "Actual examples:",
+        len(dataset)
+    )
 
 
 # =========================================================
@@ -108,16 +110,16 @@ tokenizer = AutoTokenizer.from_pretrained(
 )
 
 if tokenizer.pad_token is None:
+
     tokenizer.pad_token = tokenizer.eos_token
 
 
 # =========================================================
-# QUANTIZATION
+# 4-BIT QLoRA
 # =========================================================
 
 print()
 print("Configuring 4-bit QLoRA...")
-
 
 bnb_config = BitsAndBytesConfig(
 
@@ -132,12 +134,12 @@ bnb_config = BitsAndBytesConfig(
 
 
 # =========================================================
-# BASE MODEL
+# LOAD MODEL
 # =========================================================
 
 print()
 print("=" * 60)
-print("LOADING BASE MODEL")
+print("LOADING QWEN3-14B")
 print("=" * 60)
 
 model = AutoModelForCausalLM.from_pretrained(
@@ -157,7 +159,7 @@ model.config.use_cache = False
 
 
 # =========================================================
-# PREPARE FOR QLORA
+# PREPARE FOR QLoRA
 # =========================================================
 
 print()
@@ -169,32 +171,33 @@ model = prepare_model_for_kbit_training(
 
 
 # =========================================================
-# LOAD EXISTING ADAPTER
+# LoRA CONFIGURATION
 # =========================================================
 
 print()
-print("=" * 60)
-print("LOADING CHECKPOINT")
-print("=" * 60)
+print("Configuring LoRA...")
 
-print(
-    "Checkpoint:",
-    CHECKPOINT
-)
+peft_config = LoraConfig(
 
+    r=16,
 
-model = PeftModel.from_pretrained(
+    lora_alpha=32,
 
-    model,
+    lora_dropout=0.05,
 
-    CHECKPOINT,
+    bias="none",
 
-    is_trainable=True
-)
+    task_type="CAUSAL_LM",
 
-
-print(
-    "Existing LoRA adapter loaded."
+    target_modules=[
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+    ]
 )
 
 
@@ -203,8 +206,9 @@ print(
 # =========================================================
 
 print()
-print("Configuring training...")
-
+print("=" * 60)
+print("CONFIGURING TRAINING")
+print("=" * 60)
 
 training_args = SFTConfig(
 
@@ -230,6 +234,10 @@ training_args = SFTConfig(
 
     gradient_checkpointing=True,
 
+    gradient_checkpointing_kwargs={
+        "use_reentrant": False
+    },
+
     optim="paged_adamw_8bit",
 
     lr_scheduler_type="cosine",
@@ -242,10 +250,6 @@ training_args = SFTConfig(
 
     dataloader_num_workers=0,
 
-    gradient_checkpointing_kwargs={
-        "use_reentrant": False
-    },
-
     max_length=MAX_SEQUENCE_LENGTH
 )
 
@@ -257,7 +261,6 @@ training_args = SFTConfig(
 print()
 print("Creating trainer...")
 
-
 trainer = SFTTrainer(
 
     model=model,
@@ -266,7 +269,9 @@ trainer = SFTTrainer(
 
     train_dataset=dataset,
 
-    processing_class=tokenizer
+    processing_class=tokenizer,
+
+    peft_config=peft_config
 )
 
 
@@ -276,8 +281,15 @@ trainer = SFTTrainer(
 
 print()
 print("=" * 60)
-print("RESUMING TRAINING FROM CHECKPOINT")
+print("STARTING FULL 10,000 EXAMPLE TRAINING")
 print("=" * 60)
+
+print()
+print("Dataset:", len(dataset), "examples")
+print("Epochs:", 1)
+print("Output:", OUTPUT_DIR)
+print()
+print("Training is starting...")
 print()
 
 
@@ -285,14 +297,13 @@ trainer.train()
 
 
 # =========================================================
-# SAVE
+# SAVE FINAL MODEL
 # =========================================================
 
 print()
 print("=" * 60)
-print("SAVING FINAL ADAPTER")
+print("SAVING FINAL MODEL")
 print("=" * 60)
-
 
 trainer.save_model(
     OUTPUT_DIR
@@ -303,12 +314,22 @@ tokenizer.save_pretrained(
 )
 
 
+# =========================================================
+# COMPLETE
+# =========================================================
+
 print()
 print("=" * 60)
 print("TRAINING COMPLETE")
 print("=" * 60)
 
+print()
 print(
-    "Final adapter:",
+    "Final adapter saved to:"
+)
+
+print(
     OUTPUT_DIR
 )
+
+print()
