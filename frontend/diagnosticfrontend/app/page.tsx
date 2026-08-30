@@ -1,14 +1,14 @@
-import Image from "next/image";
 import Topbar from "./components/topbar";
+import CoverHome from "./components/coverhome";
+import Sidebar from "./components/sidebar";
 
 
 export default function Home() {
   return (
-    <main>
-      <div>
-        <Topbar/>
-        
-      </div>
+    <main className="relative min-h-screen">
+      <Topbar />
+      <Sidebar />
+      <CoverHome />
     </main>
   );
 }

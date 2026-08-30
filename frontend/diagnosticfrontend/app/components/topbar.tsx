@@ -25,12 +25,7 @@ export default function Topbar() {
                         </span>
                     </button>
 
-                    <a href="#" className="flex items-center gap-3">
-                        <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#454545]/40 bg-gradient-to-b from-[#1f1f1f] to-[#141414] text-xs font-semibold text-[#d2d2d2]">
-                            X
-                        </span>
-
-                    </a>
+                    
                 </div>
 
 
